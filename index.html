@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smarter With AI - المحاضرة الرابعة (Canva والفيديوهات)</title>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#2A1B54',
+                            teal: '#20857D',
+                            green: '#7BBA4E',
+                            light: '#F4F9F8',
+                            darkbg: '#050a09',
+                            darkcard: '#0c1715'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #20857D; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #7BBA4E; }
+        
+        .gradient-text {
+            background: linear-gradient(to left, #2A1B54, #20857D, #7BBA4E);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .dark .gradient-text {
+            background: linear-gradient(to left, #7BBA4E, #20857D, #60A5FA);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-gray-800 dark:bg-brand-darkbg dark:text-gray-100 transition-colors duration-300 antialiased selection:bg-brand-green selection:text-white pb-12">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-brand-darkbg/90 border-b-2 border-gray-200 dark:border-brand-teal/50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo Area -->
+                <div class="flex items-center gap-2">
+                    <img src="https://i.postimg.cc/j512mZ0r/lwjw-image-hosting.jpg" alt="Smarter With AI Logo" class="w-12 h-12 rounded-xl object-contain shadow-sm bg-white border-2 border-brand-teal/30 dark:border-brand-teal">
+                    <span class="font-bold text-xl tracking-tight text-brand-dark dark:text-white">Smarter With <span class="text-brand-green">AI</span></span>
+                </div>
+                <!-- Theme Toggle -->
+                <button id="themeToggle" class="p-2 rounded-full hover:bg-brand-teal/10 dark:hover:bg-brand-teal/20 transition">
+                    <i id="themeIcon" class="fa-solid fa-moon text-xl text-brand-teal dark:text-brand-green"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero -->
+    <header class="max-w-4xl mx-auto mt-10 px-4 text-center">
+        <div class="inline-block px-4 py-1 rounded-full bg-brand-teal/10 text-brand-teal dark:bg-brand-teal/20 dark:text-brand-teal text-sm font-semibold mb-4">
+            المحاضرة الرابعة (R4) - الدفعة الرابعة
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold mb-4 gradient-text">أسرار التصميم بـ Canva وتوليد الفيديوهات</h1>
+        <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-6 font-bold">
+            دليلك الشامل لاحتراف كانفا وتحويل أفكارك لواقع بصري 🎨🚀
+        </p>
+        
+        <!-- نبذة -->
+        <div class="bg-white/60 dark:bg-black/30 backdrop-blur-sm p-5 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm text-sm md:text-base text-gray-700 dark:text-gray-200 leading-relaxed text-right">
+            أهلاً وسهلاً بيكم في الأسبوع الرابع من دبلومة Smarter With AI. إحنا المحاضرة اللي فاتت دردشنا مع بعض في كذا توبيك (Topic) مهمين جداً عشان ننجز شغلنا؛ اتكلمنا إزاي نعمل بريزنتيشن بكذا طريقة مختلفة، وفتحنا كلام عن موضوع الإنفوجرافيك، وكمان اتكلمنا عن توليد الصور. النهارده إن شاء الله هنكمل كلامنا في جزئية الصور دي شوية، وهنركز على موقع يعتبر ملاذ لأي حد مش مصمم جرافيك محترف.. أيوة، هنتكلم بشيء من التفصيل عن كانفا (Canva)!
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-12 space-y-12">
+
+        <!-- 1. منطقة التعلم (Learning Zone) -->
+        <section id="learning-zone" class="scroll-mt-24 bg-white dark:bg-brand-darkcard border-2 border-gray-200 dark:border-brand-teal/60 rounded-3xl p-6 md:p-8 shadow-md">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-3 bg-brand-teal/10 dark:bg-brand-teal/20 text-brand-teal dark:text-brand-green rounded-lg border border-brand-teal/30">
+                    <i class="fa-solid fa-book-open text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold border-b-2 border-brand-green pb-2 inline-block dark:text-white">دليل المحاضرة الرابعة (R4)</h2>
+            </div>
+
+            <!-- روابط المحاضرات -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                <!-- المحاضرة اللايف (تليجرام) -->
+                <a href="https://t.me/c/3331953900/6/524" target="_blank" class="bg-gray-50 dark:bg-[#070e0c] rounded-2xl border-2 border-gray-200 dark:border-brand-teal/30 p-4 flex items-center gap-3 hover:shadow-md hover:-translate-y-1 hover:border-brand-teal dark:hover:border-brand-green transition-all group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-brand-teal to-brand-green text-white flex items-center justify-center group-hover:scale-105 transition shadow-lg shrink-0 border border-white/20">
+                        <i class="fa-brands fa-telegram text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-bold text-sm text-brand-dark dark:text-white mb-0.5">تسجيل المحاضرة الرابعة كاملة</div>
+                        <p class="text-xs text-gray-500 dark:text-gray-300">شاهد الفيديو (تليجرام)</p>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-gray-400 dark:text-brand-green text-xs"></i>
+                </a>
+
+                <!-- المرفقات -->
+                <a href="https://drive.google.com/drive/folders/1NmrPZHJbqk_Xbpt8Qu2cqB_lVNuTfXQz?usp=sharing" target="_blank" class="bg-gray-50 dark:bg-[#070e0c] rounded-2xl border-2 border-gray-200 dark:border-brand-teal/30 p-4 flex items-center gap-3 hover:shadow-md hover:-translate-y-1 hover:border-brand-teal dark:hover:border-brand-green transition-all group">
+                    <div class="w-10 h-10 rounded-full bg-brand-dark text-white flex items-center justify-center group-hover:scale-105 transition shadow-lg shrink-0 border border-white/20">
+                        <i class="fa-brands fa-google-drive text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-bold text-sm text-brand-dark dark:text-white mb-0.5">المرفقات</div>
+                        <p class="text-xs text-gray-500 dark:text-gray-300">ملفات الدرايف للأسبوع الرابع</p>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-gray-400 dark:text-brand-green text-xs"></i>
+                </a>
+            </div>
+
+            <!-- المحتوى المقروء الضخم -->
+            <div class="prose prose-lg dark:prose-invert max-w-none mt-4 text-gray-800 dark:text-gray-200">
+                
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6 text-xl"><i class="fa-solid fa-paintbrush text-brand-green text-sm"></i> ليه كانفا (Canva) تحديداً؟</h4>
+                <p>ببساطة، كانفا ده نقدر نقول عليه <strong>"دليلك الشامل لاحتراف التصميم!"</strong>.. ليه بنقول كده؟ لأن في عالم التصميم الناس بتتقسم نوعين:</p>
+                <ul class="list-disc list-inside space-y-2 mb-4 text-sm">
+                    <li><strong>النوع الأول (مصمم الجرافيك):</strong> ده شخص دي شغلته وأكل عيشه، فبيكون متخصص وبيدخل في تفاصيل برامج تقيلة زي الفوتوشوب والإليستريتور.</li>
+                    <li><strong>النوع التاني (الناس العامية):</strong> زيي وزيك، ناس بتبقى محتاجة تعمل ديزاين سريع ينجزها. يعني مثلاً عندك مناسبة وعايز تعمل كارت أو دعوة، أو مطلوب منك تعمل بريزنتيشن بس عايز حاجة شكلها أروش وأحلى من الباوربوينت العادي. إنت هنا محتاج أداة تكون الواجهة بتاعتها سلسة والتعامل فيها حلو ومريح.</li>
+                </ul>
+                <p>هنا بقى بنلاقي إن موقع Canva هو الملاذ الآمن لينا، والميزة الأقوى فيهم إنهم دايماً بيطوروا من نفسهم وبيضيفوا إضافات حلوة جداً بتسهل علينا حياتنا.</p>
+
+                <div class="bg-gray-50 dark:bg-[#070e0c] p-4 rounded-xl border-2 border-brand-teal/30 border-r-4 border-r-brand-teal my-6 shadow-sm">
+                    <p class="font-bold text-brand-dark dark:text-white mb-2"><i class="fa-solid fa-bullhorn text-brand-teal"></i> تنويه مهم جداً من دكتور محمود:</p>
+                    <p class="text-sm m-0 leading-relaxed text-gray-700 dark:text-gray-200">قبل ما نغوص في كانفا، وجب التنبيه إن اللي هتاخدوه من دكتور محمود النهارده بخصوص كانفا يعتبر هو الـ <strong>Best Practice (أفضل الممارسات)</strong> بتاعته هو شخصياً اللي بتنجز معاه شغله. يعني هو ممكن ميكونش ملم بكل زرار وكل تفصيلة صغيرة خاصة بكانفا، فعشان كده على نهاية المحاضرة دي بإذن الله، هيحيلكم على دورة كاملة هو شخصياً أخدها بخصوص كانفا، عشان لو حد فيكم حابب إنه يتعلم أكتر ويتعمق في البرنامج.</p>
+                </div>
+
+                <h3 class="text-xl font-bold text-brand-dark dark:text-white mt-10 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-eye text-brand-green text-sm"></i> الباب الأول: التغذية البصرية والفكرية (السر اللي بيفرق قبل التصميم) 🧠✨
+                </h3>
+                <p>أي مصمم شاطر في الدنيا، قبل ما يفتح برنامج التصميم ويبدأ يشتغل، لازم الأول يعمل حاجة اسمها التغذية البصرية (Visual Feeding). الفكرة كلها إنك بتشحن خيالك وتغذي عينك بشوية ديزاينات وتصميمات حلوة عشان تاخد إلهام لـ فكرة جديدة.</p>
+                <p>زمان، كنا بنعتمد بشكل أساسي على مواقع زي Pinterest (بنترست) وموقع Behance (بيهانس). الموقعين دول مليانين صور وتصميمات لمصممين تانيين تقدر تقلدها أو تلهمك. بس مع دخول الذكاء الاصطناعي، اللعبة اتغيرت وبقت أمتع بكتير!</p>
+                
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">📺 ميزة Flow TV وكنز الأوامر الجاهزة</h4>
+                <p>لو فتحت موقع Flow (فلو) بتاع جوجل، هتلاقي فيه حاجة رهيبة اسمها Flow TV. ده نقدر نعتبره "بنترست الفيديو" بس جوه موقع فلو نفسه. הפكرة هنا إن الموقع بيعرضلك فيديوهات وحاجات زي الأفلام القصيرة (Short Films) كلها معمولة بـ فلو.</p>
+                <p>الجميل بقى إنك مش بس بتتفرج، لأ.. أنت بتلاقي الـ Prompt (البرومبت/الوصف) اللي اتكتب عشان يطلع النتيجة دي موجود قدامك! يعني لو عجبك فيديو، تقدر تنسخ البرومبت، وتستخدمه، وتطلع نفس النتيجة بالظبط! دي تغذية بصرية من نوع فاخر بتعرفك قدرات النموذج اللي شغال عليه. ونفس الفكرة دي هتلاقيها في مواقع تانية لتوليد الصور زي Ideogram.</p>
+
+                <div class="bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-[#1a1400] dark:to-[#1a0f00] p-4 rounded-xl border-2 border-yellow-400/50 my-6 shadow-sm">
+                    <p class="font-bold text-yellow-600 dark:text-yellow-500 mb-2"><i class="fa-solid fa-gift"></i> هدية من دكتور محمود (كنز البونص):</p>
+                    <p class="text-sm m-0 leading-relaxed text-gray-800 dark:text-gray-200">عشان متتعبش في التدوير على المواقع دي، دكتور محمود وفرلك كل حاجة في مكان واحد. لو دخلت على تاب البونص في جروب الدبلومة، وبعدين دخلت على بنك أدوات الذكاء الاصطناعي، هتلاقي قائمة أوامر جاهزة اتحدثت وبقى فيها مواقع كتير جداً. ومن أهم وألذ المواقع اللي اتضافت للقائمة دي، موقع جبار اسمه <strong>Meigen</strong>. الموقع ده بيوفر تصميمات حلوة جداً، وكل تصميم هتلاقي البرومبت بتاعه جاهز تاخده (Copy) وتعيش بيه!</p>
+                </div>
+
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">💡 التغذية الفكرية مع النماذج</h4>
+                <p>دي التغذية البصرية، أومال إيه هي التغذية الفكرية؟ تخيل إنك محتار وعايز تعمل لوجو لمنتج جديد، ومفيش أي فكرة في دماغك. التغذية الفكرية هنا إنك تروح تدردش مع نموذج زي ChatGPT أو Gemini كأنه المساعد بتاعك، وتبدأ تفكر معاه بصوت عالي عشان يقترح عليك أفكار زوايا، ألوان، أو ستايلات مختلفة للوجو بتاعك.</p>
+
+                <!-- جدول المقارنة -->
+                <div class="overflow-x-auto my-6">
+                    <h4 class="font-bold text-brand-teal mb-3">⚖️ مقارنة: ChatGPT ولا Nano Banana؟</h4>
+                    <p class="text-sm mb-3">حاليًا أحدث حاجة هي نانو بنانا 2 ونانو بنانا برو، ودول بيدعموا اللغة العربية ونتائجهم ممتازة جداً (وفي انتظار نانو بنانا 3 اللي هيكون حاجة أفخر كمان). دكتور محمود لخص لنا الفروق بناءً على تجربته:</p>
+                    <table class="w-full text-sm text-right bg-white dark:bg-[#0a1412] rounded-xl overflow-hidden shadow-sm border border-gray-200 dark:border-brand-teal/30 min-w-[600px]">
+                        <thead class="bg-brand-teal/10 dark:bg-brand-teal/20 text-brand-dark dark:text-brand-green">
+                            <tr>
+                                <th class="p-3 border-b border-gray-200 dark:border-brand-teal/30">وجه المقارنة</th>
+                                <th class="p-3 border-b border-gray-200 dark:border-brand-teal/30">نموذج ChatGPT</th>
+                                <th class="p-3 border-b border-gray-200 dark:border-brand-teal/30">نموذج Nano Banana (فلو)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-700 dark:text-gray-200">
+                            <tr class="border-b border-gray-100 dark:border-gray-800">
+                                <td class="p-3 font-bold text-brand-teal">نقاط التميز</td>
+                                <td class="p-3">متميز جداً في "التفاصيل"، بيطلع التصميم بتفاصيل دقيقة جداً.</td>
+                                <td class="p-3">متميز جداً في "الواقعية" والتناظر (Symmetry).</td>
+                            </tr>
+                            <tr class="border-b border-gray-100 dark:border-gray-800">
+                                <td class="p-3 font-bold text-brand-teal">دعم اللغة العربية</td>
+                                <td class="p-3">بيدعم العربي بقوة في البرومبت وفي الكتابة على الصور.</td>
+                                <td class="p-3">بيدعم العربي ونتائجه حلوة جداً.</td>
+                            </tr>
+                            <tr class="border-b border-gray-100 dark:border-gray-800">
+                                <td class="p-3 font-bold text-brand-teal">التعديل على الصور</td>
+                                <td class="p-3">ممتاز في إجراء التعديلات الدقيقة على الصورة بعد توليدها.</td>
+                                <td class="p-3">بيوفر خيارات مقاسات ممتازة ومختلفة.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-brand-teal">الاعتمادية</td>
+                                <td class="p-3">دكتور محمود لقاه أحسن في التفاصيل فاعتمده بشكل أساسي.</td>
+                                <td class="p-3">ممكن أنت تجربه وتلاقيه الأنسب لشغلك فتعتبره الأساسي بتاعك.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">💰 نظام الكريديت (الرصيد) في Flow.. وتريكة صايعة!</h4>
+                <p>أي نموذج ذكاء اصطناعي قوي بيكون مدفوع، بس بيوفرلك خطة مجانية. موقع Flow بيوفرلك:</p>
+                <ul class="list-disc list-inside space-y-2 mb-4 text-sm">
+                    <li>150 كريديت (رصيد) شهرياً، وكل يوم بيديك 50 كريديت زيادة لو أنت على الخطة المجانية.</li>
+                    <li>أما لو أنت على خطة (Pro)، فبتاخد 1000 كريديت في الشهر.</li>
+                </ul>
+                <p class="text-sm">ولما بتفتح نانو بنانا عشان تعمل صورة، بتختار المقاس حسب المنصة (16:9 يوتيوب، 1:1 فيسبوك، 9:16 تيك توك)، وبعدين بتختار عدد الصور اللي عايز النموذج يطلعها (1، 2، 3، أو 4).</p>
+
+                <div class="bg-gray-50 dark:bg-[#070e0c] p-4 rounded-xl border-2 border-gray-200 dark:border-brand-teal/30 border-r-4 border-r-yellow-500 my-4 shadow-sm transition-all hover:shadow-md hover:-translate-y-1">
+                    <p class="font-bold text-brand-dark dark:text-white mb-2"><i class="fa-solid fa-bullseye text-yellow-500"></i> تريكة صايعة من دكتور محمود:</p>
+                    <p class="text-sm m-0 leading-relaxed text-gray-700 dark:text-gray-200">كـ "محمود"، لو النموذج بياخد مني كريديت على الصور، هبقى ماسك إيدي شوية وأطلب منه يطلعلي صورة واحدة أو اتنين بالكتير عشان أوفر الرصيد. لكن، لو جيت أعمل صورة ولقيته كاتبلي <strong>Zero Credit</strong> (يعني مش هيسحب من رصيدي حاجة)، طالما ببلاش.. خليه يطلع 4 صور! ليه؟ لأن الـ AI التوليدي مش دايماً بيظبط النتيجة من أول مرة. فلما تطلب 4، ممكن اتنين ميظبطوش، وواحدة تظبط، وواحدة تطلع أحسن من اللي أنت كنت متخيله أصلاً! فاستغل الفرصة.</p>
+                </div>
+
+                <div class="bg-white dark:bg-[#0a1412] p-5 rounded-2xl border-2 border-gray-100 dark:border-gray-800 shadow-sm mt-6">
+                    <h4 class="font-bold text-brand-dark dark:text-white mb-3"><i class="fa-solid fa-list-check text-brand-green"></i> تاسكات الباب الأول (عشان ننجز ونطبق):</h4>
+                    <ol class="list-decimal list-inside space-y-2 text-sm text-gray-700 dark:text-gray-200">
+                        <li>افتح تاب البونص وادخل على بنك أدوات الذكاء الاصطناعي، واستكشف قائمة أوامر جاهزة.</li>
+                        <li>ادخل على موقع Meigen، قلب في التصميمات، وانسخ أي "برومبت" يعجبك وجربه بنفسك.</li>
+                        <li>ادخل على ChatGPT، واطلب منه يعملك "عصف ذهني" ويقترح عليك 3 أفكار لتصميم إعلان لمنتجك (تغذية فكرية).</li>
+                        <li>جرب تطلب من Nano Banana صورة، ولما تلاقيه كاتبلك Zero Credit، اطلب 4 صور فوراً واختار أحسنهم!</li>
+                    </ol>
+                </div>
+
+                <h3 class="text-xl font-bold text-brand-dark dark:text-white mt-10 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-recycle text-brand-green text-sm"></i> الباب الثاني: التفكيك العكسي للصور (إزاي نحاكي أي ستايل شيك علي منتجك؟) 🕵️‍♂️🍏
+                </h3>
+                <p>عمرك شفت تصميم لمنتج منافس أو حتى منتج في مجال تاني، وقلت لنفسك: "يا سلام لو أعمل نفس الستايل ده لمنتجي!"؟ إحنا هنا مش هنجيب مصمم ونقوله قلد ده، إحنا هنعمل حاجة اسمها <strong>الهندسة العكسية (Reverse Engineering)</strong>.</p>
+                <p>يعني إيه؟ يعني أي صورة قدامك، تقدر تطلب من الذكاء الاصطناعي إنه يحللها ويرجعها لأصلها كـ برومبت (Prompt)، وبعدين تاخد البرومبت ده وتحط عليه صورة منتجك إنت، فيطلعلك نفس النتيجة والستايل!</p>
+                
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">🍏 قصة ميريندا تفاح (تطبيق عملي مع ChatGPT)</h4>
+                <p>دكتور محمود ضرب لنا مثال عملي يجنن في المحاضرة. جاب صورة كنز "ميريندا تفاح" (صورة المنتج)، ورفع معاها صورة لتصميم مرجعي عاجبه جداً لـ ChatGPT وقال له البرومبت ده بالنص:</p>
+                <blockquote class="bg-gray-100 dark:bg-gray-800 border-r-4 border-gray-400 dark:border-gray-500 italic px-4 py-3 text-sm my-3 rounded">
+                    "أنا عاوز أعمل تصميم مشابه، بس محتاج إنه يكون مريح للعين أكتر، والكلام أقل، وعايزك بدل ما هي بنت تستخدم شاب عشريناتي، وعاوز تصميم يحسسني بالانتعاش باللغة العربية".
+                </blockquote>
+                <p><strong>النتيجة كانت إيه؟</strong> النموذج مطلعش صورة عشوائية، ده فكر وحلل الصورة المرجعية وحلل المنتج وطلع نتيجة أبهرت كل اللي حاضرين!</p>
+                <ul class="list-disc list-inside space-y-1 mb-4 text-sm">
+                    <li>خلفية مريحة بنفس ألوان التصميم المرجعي.</li>
+                    <li>المنتج ظاهر بشكل قوي ومكتوب عليه (إنتعاش أخضر ميريندا تفاح).</li>
+                    <li>استخدم شاب في العشرينات زي ما انطلب منه.</li>
+                    <li>صور المنتج من زاوية سفلية بتدي فخامة بنسميها Low Angle.</li>
+                </ul>
+
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">🗂️ استهداف فئات مختلفة (توليد 9 تصميمات Grid)</h4>
+                <p>تخيل إنك تقدر بضغطة واحدة تعمل حملة إعلانية كاملة! دكتور محمود طلب من ChatGPT إنه ياخد البرومبت ده ويصمم 9 تصميمات مختلفة (Grid 3×3)، كل تصميم فيهم موجه لفئة معينة من الجمهور بشكل وصياغة تناسبه (مثلاً: تصميم لرفيق الدراسة، تصميم للعب والانتعاش، تصميم للمة العيلة).</p>
+                <p>وبما إن ChatGPT متميز جداً في التفاصيل، طلع عبارات إعلانية رايقة جداً مكتوبة على الصور زي: <em>(فريش على طول - أفضل استمتاع بارد - رشفة تركز - طاقة وانتعاش - استراحة أخضر - ليفل الانتعاش)</em>. بتبدأ تاخد فكرة عن اتجاه كل ديزاين، واللي يعجبك تطوره وتشتغل عليه.</p>
+
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">🛠️ التعديل السحري جوه ChatGPT (بدون ما تبوظ التصميم)</h4>
+                <p>طيب لو طلعت لي صورة مكتوب عليها "استراحة أخضر" وأنا عايز أغيرها لـ "صيفك أخضر".. هل هعيد التصميم من الأول؟ لأ طبعاً! في ميزة لذيذة جداً وفرت علينا كتير:</p>
+                <ul class="list-disc list-inside space-y-1 mb-4 text-sm">
+                    <li>بتدوس على أداة الـ <strong>Select</strong> وتحدد الكلمة اللي عايز تغيرها بس.</li>
+                    <li>تكتب في الـ Edit: غير الجملة دي لـ "صيفك أخضر".</li>
+                    <li>النتيجة: الكلمة بتتغير بنفس الخط والستايل، وباقي التصميم بيفضل زي ما هو من غير أي لغبطة!</li>
+                </ul>
+
+                <div class="bg-gray-50 dark:bg-[#070e0c] p-4 rounded-xl border-2 border-brand-teal/30 border-r-4 border-r-brand-teal my-6 shadow-sm">
+                    <p class="font-bold text-brand-dark dark:text-white mb-2"><i class="fa-solid fa-lightbulb text-brand-teal"></i> تريكة لتخطي حدود الاستخدام اليومي:</p>
+                    <p class="text-sm m-0 leading-relaxed text-gray-700 dark:text-gray-200">النسخة المجانية من ChatGPT بتسمح لك بـ 5 صور في اليوم. طيب لو احتجت أكتر؟ دكتور محمود شارك معانا طريقتين عشان منقفش:</p>
+                    <ul class="list-decimal list-inside space-y-1 mt-2 text-sm">
+                        <li><strong>موقع Banana:</strong> ده موقع بيوفرلك 100 صورة مجانية يومياً باستخدام نموذج ChatGPT.</li>
+                        <li><strong>الاستعانة بـ موقع Flow:</strong> إنك تاخد البرومبت اللي ChatGPT طلعه، وتروح ترفعه على فلو مع صورة منتجك، وتستخدم ميزة إعادة الاستخدام (Reuse)، وتختار نموذج Nano Banana 2 عشان تقارن وتشوف النتايج!</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white dark:bg-[#0a1412] p-5 rounded-2xl border-2 border-gray-100 dark:border-gray-800 shadow-sm mt-6">
+                    <h4 class="font-bold text-brand-dark dark:text-white mb-3"><i class="fa-solid fa-list-check text-brand-green"></i> تاسكات الباب الثاني (التطبيق هو الأساس):</h4>
+                    <ol class="list-decimal list-inside space-y-2 text-sm text-gray-700 dark:text-gray-200">
+                        <li>هات صورة لتصميم عاجبك جداً، وارفعها لـ ChatGPT، واطلب منه يعملها "هندسة عكسية" ويطلعلك الـ Prompt بتاعها.</li>
+                        <li>ارفع صورة لمنتجك (أو أي منتج بتحبه)، واديله البرومبت اللي طلع، واطلب منه يدمجهم ويطلعلك تصميم جديد بستايل مقارب لمنتجك.</li>
+                        <li>جرب أداة الـ Select & Edit جوه ChatGPT عشان تغير كلمة معينة جوه التصميم اللي طلعلك من غير ما تغير باقي الصورة.</li>
+                    </ol>
+                </div>
+
+                <h3 class="text-xl font-bold text-brand-dark dark:text-white mt-10 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-paintbrush text-brand-green text-sm"></i> الباب الثالث: احتراف كانفا (Canva) من الصفر (قوالب وفريمات سريعة!) 🎨✨
+                </h3>
+                <p>زمان، كانفا كان عبارة عن واجهة بسيطة للناس اللي معندهاش خبرة. أنا مثلاً عندي فرح وعايز أعمل دعوة، أو محتاج لوجو سريع لبيزنس جديد، كنت بدخل على كانفا وأبحث في القوالب الجاهزة (Templates).</p>
+                
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">📝 التعديل السحري على القوالب (مثال: كارت الزفاف)</h4>
+                <p>لو كتبت في البحث "كارت دعوة لحفل زفاف"، هتلاقي عدد لا نهائي من التمبلتس. (بس خلي بالك، اللي عليه علامة "تاج" ده محتاج النسخة المدفوعة Pro، واللي معليهوش ده مجاني). دكتور محمود ضرب لنا مثال عملي:</p>
+                <p>دخل على كارت فرح عاجبه عشان يعمله لواحد صاحبه، وداش على <strong>Customize this template</strong>. من هنا، الكارت بقى Editable (قابل للتعديل):</p>
+                <ul class="list-disc list-inside space-y-1 mb-4 text-sm">
+                    <li>غير اسم العروسين لـ (يحيى) و (ريم).</li>
+                    <li>عدل التاريخ لـ 1/5/2026.</li>
+                    <li>ظبط الموعد لـ 8 ونص مساءً.</li>
+                </ul>
+                <p>لما جه يغير جملة (أفراحنا تزدان بحضوركم)، اكتشف إنها "صورة" مش نص مكتوب! فنزل للجملة اللي تحتها اللي كانت نص، وكتب (سررت العمر مرة). في ثواني بقى معاه كارت احترافي، داس Share وبعدين Download، وحمله كصورة وبعته لصاحبه! إنجاز ولا مش إنجاز؟</p>
+
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">🖼️ سحر الفريمات (Frames) وتظبيط الألوان</h4>
+                <p>كانفا فيه ميزة رهيبة اسمها الفريمات (Frames). الفريم ده زي إطار، مجرد ما تشد أي صورة وترميها عليه، الصورة بتدخل جوه الفريم وتاخد شكله بالظبط.</p>
+                <p><strong>مثال إعلان المدرس (بسام حسن):</strong> جاب تمبلت لإعلان مدرس، ولقى فيه فريم. سحب صورة "الأفاتار" بتاعه ورماها، فدخلت جوه الفريم بشياكة. بدأ يغير الكلام لـ (أسطورة اللغة العربية بسام حسن - بداية الحجز للعام الدراسي الجديد للمرحلة الثانوية)، وشال رقم التليفون القديم وحط رقمه.</p>
+                
+                <div class="bg-gray-50 dark:bg-[#070e0c] p-4 rounded-xl border-2 border-gray-200 dark:border-brand-teal/30 border-r-4 border-r-brand-teal my-4 shadow-sm transition-all hover:shadow-md hover:-translate-y-1">
+                    <p class="font-bold text-brand-dark dark:text-white mb-2"><i class="fa-solid fa-palette text-brand-teal"></i> تريكة صايعة في الألوان:</p>
+                    <p class="text-sm m-0 leading-relaxed text-gray-700 dark:text-gray-200">اللون الأصفر بتاع الإعلان مش عاجبه! لما داس على التصميم عشان يغير اللون، كانفا عمل حركة ذكية جداً: <strong>(سحب الألوان اللي موجودة جوه صورة الأفاتار اللي اترفع!)</strong>. فقدر يختار لون من لبس الشخصية نفسها ويخليه أحمر أو أسود، فالتصميم كله اتغير وبقى متناسق جداً ومريح للعين! ونفس الكلام عمله في كارت لطبيبة (إيمان طبيبة جلدية)، جاب تمبلت، غير الاسم، حط رقم العيادة والموقع، وظبط الألوان في ثواني.</p>
+                </div>
+
+                <h3 class="text-xl font-bold text-brand-dark dark:text-white mt-10 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-brand-green text-sm"></i> الباب الرابع: وحش الـ AI جوه كانفا (Magic Studio) 🪄🤖
+                </h3>
+                <p>السؤال هنا: هل كانفا وقف عند حتة التمبلتس؟ لأ طبعاً، كانفا دمج الذكاء الاصطناعي جواه بشكل مرعب!</p>
+                <p>بس قبل ما نشرح، دكتور محمود وضحلنا نقطة تقنية مهمة: <em>هي شركة كانفا عملت نموذج ذكاء اصطناعي للصور خاص بيها؟</em> لأ! كانفا وفرت فلوسها، وراحت اتفقت مع شركات زي جوجل و ChatGPT، وأخدت منهم حاجة اسمها <strong>(API)</strong>. الـ API ده زي "وصلة أو مفتاح" بتوصل نماذج الشركات دي بموقع كانفا. يعني أنت جوه كانفا بتستخدم عبقرية ChatGPT و Nano Banana من غير ما تطلع بره! (وده نفس اللي بيعمله موقع مجمع زي Higgsfield).</p>
+                <p>لما بتدوس على Magic Studio جوه كانفا، بتلاقي أدوات سحرية حرفياً:</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
+                    <!-- كارت 1 -->
+                    <div class="bg-gray-50 dark:bg-[#070e0c] border-2 border-gray-200 dark:border-brand-teal/30 border-t-4 border-t-brand-teal rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all flex flex-col h-full">
+                        <h4 class="font-bold text-brand-teal dark:text-brand-green mb-3 flex items-center gap-2">
+                            <span class="bg-brand-teal text-white w-6 h-6 flex items-center justify-center rounded-full text-xs">1</span> أدوات التنظيف وتظبيط الخلفية
+                        </h4>
+                        <ul class="text-sm list-disc list-inside space-y-3 text-gray-700 dark:text-gray-200 flex-1">
+                            <li><strong>إزالة الخلفية (Background Remover):</strong> لو معاك لوجو أو صورة منتج بخلفية مزعجة، بضغطة زرار كانفا بيحلل الصورة ويمسحلك الخلفية تماماً.</li>
+                            <li><strong>الممحاة السحرية (Magic Eraser):</strong> دي أداة جبّارة! دكتور محمود استخدمها عشان يمسح "اللوجو/العلامة المائية" بتاع موقع (NotebookLM) من على إنفوجرافيك. بتصغر حجم الفرشاة (Brush)، وتمسح اللوجو.. والميزة إن الذكاء الاصطناعي بيعوض المكان الممسوح فمبتبانش إنها مقطوعة أو متشوهة!</li>
+                        </ul>
+                    </div>
+
+                    <!-- كارت 2 -->
+                    <div class="bg-gray-50 dark:bg-[#070e0c] border-2 border-gray-200 dark:border-brand-teal/30 border-t-4 border-t-brand-teal rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all flex flex-col h-full">
+                        <h4 class="font-bold text-brand-teal dark:text-brand-green mb-3 flex items-center gap-2">
+                            <span class="bg-brand-teal text-white w-6 h-6 flex items-center justify-center rounded-full text-xs">2</span> أدوات تحسين وتوسيع الصور
+                        </h4>
+                        <ul class="text-sm list-disc list-inside space-y-3 text-gray-700 dark:text-gray-200 flex-1">
+                            <li><strong>تحسين الجودة (Upscale):</strong> لو معاك صورة مبكسلة أو جودتها ضعيفة، دي بتعليلك الـ Resolution.</li>
+                            <li><strong>توليد الخلفيات (Background Generator):</strong> مش عاجباك الخلفية؟ اكتبله وصف زي (قاعد على البحر والمود العام رايق)، وهو هيشيل القديمة ويعملك 4 خلفيات جديدة تختار منهم.</li>
+                            <li><strong>الفوكس التلقائي (Auto Focus):</strong> بيعمل عزل (Blur) للخلفية ويبرز المنتج بتاعك كأنها متصورة بكاميرا بروفيشنال.</li>
+                            <li><strong>التوسيع السحري (Magic Expand):</strong> لو معاك صورة مربعة وعايز تخليها مقاس يوتيوب (عرضي)، بيتبقى مساحات بيضا. الأداة دي بتمد الصورة وتتخيل وتكمل المشهد الناقص وتديلك 4 نتائج!</li>
+                        </ul>
+                    </div>
+
+                    <!-- كارت 3 -->
+                    <div class="bg-gray-50 dark:bg-[#070e0c] border-2 border-gray-200 dark:border-brand-teal/30 border-t-4 border-t-brand-teal rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all flex flex-col h-full">
+                        <h4 class="font-bold text-brand-teal dark:text-brand-green mb-3 flex items-center gap-2">
+                            <span class="bg-brand-teal text-white w-6 h-6 flex items-center justify-center rounded-full text-xs">3</span> سحر التعديل على العناصر (Grab)
+                        </h4>
+                        <p class="text-sm text-gray-700 dark:text-gray-200 mb-2">دول بقى حكاية تانية خالص لو معاك صورة جاهزة وعايز تعدل جواها:</p>
+                        <ul class="text-sm list-disc list-inside space-y-3 text-gray-700 dark:text-gray-200 flex-1">
+                            <li><strong>Grab Text:</strong> بتسحب أي "كلام/نص" مكتوب جوه الصورة وتحوله لنص تقدر تعدله أو تمسحه. ممتازة مع الإنجليزي (بتعدل أرقام أو كلمات)، بس عيبها إنها مش بتدعم العربي كويس لحد دلوقتي.</li>
+                            <li><strong>Magic Grab:</strong> بتخليك تقدر تمسك أي "عنصر أو شخص" جوه الصورة وتحركه من مكانه أو تكبره أو تمسحه. لو عايز تنقل صورة المنتج من اليمين للشمال، بدون ما الخلفية اللي وراه تبوظ!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-[#0a1412] p-5 rounded-2xl border-2 border-gray-100 dark:border-gray-800 shadow-sm mt-6">
+                    <h4 class="font-bold text-brand-dark dark:text-white mb-3"><i class="fa-solid fa-list-check text-brand-green"></i> تاسكات البابين (عشان إيدك تاخد على الشغل):</h4>
+                    <ol class="list-decimal list-inside space-y-2 text-sm text-gray-700 dark:text-gray-200">
+                        <li>افتح كانفا، ابحث عن قالب (Template) لـ "شهادة تقدير"، غير الألوان بحيث تتماشى مع لوجو أو صورة هترفعها جوه التصميم.</li>
+                        <li>جرب تستخدم أداة (Magic Eraser) عشان تمسح أي لوجو أو علامة مائية من على صورة أو إنفوجرافيك عندك.</li>
+                        <li>ارفع صورة مربعة، واستخدم (Magic Expand) عشان توسعها وتخليها مقاس يوتيوب، وشوف الذكاء الاصطناعي هيكملها إزاي!</li>
+                    </ol>
+                </div>
+
+                <h3 class="text-xl font-bold text-brand-dark dark:text-white mt-10 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-bolt text-brand-green text-sm"></i> الباب الخامس: سرعة الصاروخ مع ميزة الإنشاء بالجملة (Bulk Create) ⚡📝
+                </h3>
+                <p>تخيل معايا السيناريو ده: دكتور محمود حاضر معاه 10 أشخاص في المحاضرة، وعايز يعمل شهادة تقدير لكل واحد فيهم. الشهادة هي هي، نفس التصميم، نفس الكلام، والإمضاء.. الحاجه الوحيدة اللي هتتغير هي (اسم الشخص).</p>
+                <p>هل محمود محتاج يدخل يعمل 10 شهادات بشكل يدوي (Manual) ويغير الاسم في كل واحدة؟ خالص! هنا بتيجي الميزة الجبارة جوه كانفا واسمها <strong>(Bulk Create)</strong> أو الإنشاء بالجملة. الميزة دي بتخليك لو معاك شيت إكسيل (Excel) فيه 100 اسم، تقوله "خد الأسامي دي واعملي بيهم الشهادات في ثانية إلا ثانية".</p>
+                
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">🛠️ الخطوات العملية (من الصفر للنتيجة):</h4>
+                <div class="bg-white dark:bg-[#0a1412] p-5 rounded-2xl border-2 border-gray-100 dark:border-gray-800 shadow-sm mt-4">
+                    <ol class="list-decimal list-inside space-y-3 text-sm text-gray-700 dark:text-gray-200">
+                        <li><strong>تصميم الشهادة:</strong> بدل ما ندور في قوالب كانفا، دكتور محمود راح لـ ChatGPT وقاله: (محتاج أصمم شهادة تقدير باللغة الإنجليزية لطلبة Smarter with AI تقديراً لمجهودهم). طلعله شهادة رايقة جداً، رفعها على كانفا عشان يشتغل عليها.</li>
+                        <li><strong>إدخال البيانات:</strong> من القائمة الجانبية في كانفا، نختار Apps وبعدين Bulk Create. هيسألك: ترفع شيت جاهز، ولا تدخل الداتا بإيدك (Enter Data Manually)؟ دكتور محمود اختار الإدخال اليدوي وكتب أسامي الطلبة: (سلمى، صفاء، سارة، أسماء، آيات، عزة، أبرار). ومكتفاش بالإيميل، هو محتاج خانة "الاسم" بس وداس Done.</li>
+                        <li><strong>ربط البيانات (Connect Data):</strong> بنيجي عند "الاسم المتغير" المكتوب جوه الشهادة، ندوس عليه (كليك يمين) ونختار <strong>Connect Data</strong>، ونربطه بخانة الـ Name اللي دخلناها، وندوس Continue.</li>
+                        <li><strong>توليد الشهادات:</strong> كانفا هيقولك "أنا هعملك 7 ديزاينات"، هتدوس Generate 7 Designs... وفي لمح البصر، بقى معاك 7 شهادات بأسامي الناس!</li>
+                    </ol>
+                </div>
+
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">🎯 تريكات صايعة في الـ Bulk Create:</h4>
+                <div class="grid md:grid-cols-2 gap-4 mt-4 text-sm">
+                    <div class="bg-gray-50 dark:bg-[#070e0c] p-4 rounded-xl border-2 border-gray-200 dark:border-brand-teal/30">
+                        <strong class="text-brand-teal dark:text-brand-green block mb-2"><i class="fa-solid fa-pen-to-square"></i> التعديل الموحد</strong>
+                        لو لقيت الخط كبير أو مش متسنطر بعد ما عملت الشهادات، متعدلش عليهم واحدة واحدة! ارجع للشهادة الأساسية (الأصلية)، صغر الخط، غير لونه، سنطره، ودوس Generate تاني. هيطلعلك الشهادات بالتعديل الجديد نظاف وزي الفل.
+                    </div>
+                    <div class="bg-gray-50 dark:bg-[#070e0c] p-4 rounded-xl border-2 border-gray-200 dark:border-brand-teal/30">
+                        <strong class="text-brand-teal dark:text-brand-green block mb-2"><i class="fa-solid fa-signature"></i> العناصر الثابتة (التوقيع والتاريخ)</strong>
+                        هل هكتب توقيعي في كل شهادة؟ لأ، بتضيف عنصر نصي ثابت (محمود حرب) وتختار له خط توقيع (Signature)، وتضيف نص تاني للتاريخ. لما تعمل Generate، هتلاقي التوقيع والتاريخ نزلوا ثابتين، والاسم بس هو اللي بيتغير.
+                    </div>
+                    <div class="bg-gray-50 dark:bg-[#070e0c] p-4 rounded-xl border-2 border-gray-200 dark:border-brand-teal/30 md:col-span-2">
+                        <strong class="text-brand-teal dark:text-brand-green block mb-2"><i class="fa-solid fa-text-height"></i> تظبيط المسافات وتحميل الملفات</strong>
+                        لو عايز المسافة بين أرقام التاريخ تكبر، استخدم أداة الـ (Letter Spacing). ولو بتكتب كذا سطر وعايز تبعدهم عن بعض، استخدم الـ (Line Spacing). في النهاية بتدوس Download وتختار All Pages بصيغة PNG، هينزلولك في ملف مضغوط (Zip)، تفكه وترفعه على الدرايف.
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold text-brand-dark dark:text-white mt-10 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-font text-brand-green text-sm"></i> الباب السادس: أسرار التايبوجرافي، الخطوط، وتريكات التنسيق 🖋️🎨
+                </h3>
+                <p>في الباب ده إحنا هنظبط "شياكة" التصميم، لأن الخطوط والألوان هي اللي بتنطق الديزاين.</p>
+                
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">1️⃣ التعامل مع الخطوط العربية وتوحيد الستايل</h4>
+                <p>عشان تلاقي خطوط عربي حلوة في كانفا، بتكتب في البحث كلمة (Arabic). ولما تلاقي خط يعجبك (زي خط اسمه "حبيبة" مثلاً)، تدوس على التلات نقط اللي جنبه وتعمله (Star Font / نجمة) عشان يتحفظ معاك فوق وتوصله بسهولة بعد كده.</p>
+                <ul class="list-disc list-inside space-y-2 mb-4 text-sm">
+                    <li><strong>ميزة التغيير الشامل (Change All):</strong> لو عندك تصميم مليان كلام، وغيرت نوع الخط أو لونه في جملة واحدة، كانفا هيطلعلك رسالة تحت يقولك: (يا محمود أنت غيرت الكلمة دي، تحب أغيرلك كل الجمل اللي في التصميم لنفس الخط؟). هتدوس عليها، وكل التصميم هيتغير في ثانية!</li>
+                    <li><strong>نسخ الستايل (Copy Style):</strong> زي أداة الفرشة في الوورد، لو جملة عجباك ألوانها وتأثيراتها، تقف عليها، تدوس Copy Style، وتروح تدوس على الجملة الجديدة تاخد نفس الستايل بالمللي.</li>
+                </ul>
+
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">2️⃣ القطارة (Color Picker) واتجاه النص</h4>
+                <ul class="list-disc list-inside space-y-2 mb-4 text-sm">
+                    <li><strong>القطارة (أداة القلم):</strong> لو معاك لوجو في التصميم بلون معين (مش عارف كود اللون بتاعه) وعايز تكتب كلام بنفس اللون ده. بتفتح ألوان النص، تختار علامة "القلم"، وتمشيه على اللوجو وتدوس كليك، هيسحبلك اللون ده وتقدر تكتب بيه فوراً.</li>
+                    <li><strong>اتجاه الكتابة (Text Direction):</strong> أحياناً تلاقي العربي والإنجليزي متلخبطين وداخلين في بعض. الحل السحري هنا إنك تغير الـ Direction من الشمال لليمين (LTR) تخليه من اليمين للشمال (RTL)، هتلاقي الكلام اتظبط وبقى منطقي.</li>
+                </ul>
+
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">3️⃣ مفهوم الطبقات (Layers) وتعديل المقاسات</h4>
+                <ul class="list-disc list-inside space-y-2 mb-4 text-sm">
+                    <li><strong>الطبقات (Layers):</strong> تخيل إنك لابس كاب على راسك، الكاب مغطي راسك، لو شلناه راسك هتبان. التصميم كده بالظبط! لو دخلت على Position واخترت Layers، هتلاقي التصميم متقسم طبقات (الخلفية تحت، فوقيها المنتج، فوقيه الكلام). تقدر تسحب طبقة تخليها فوق التانية براحتك.</li>
+                    <li><strong>تعديل المقاسات (Magic Resize):</strong> لو عامل بوست فيسبوك وعايز تحوله لـ ستوري. بتدوس Resize. وهنا دكتور محمود بينصح دايماً تختار (Copy and Resize) مش تغيير المشروع نفسه، عشان تحتفظ بالتصميم القديم كنسخة معاك لو احتجتها.</li>
+                </ul>
+
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">4️⃣ الموك أب (Mockups) والفريمات السريعة</h4>
+                <p>عايز تعرض اللوجو بتاعك على تيشيرت، مج، شمعة، أو حتى شاشة تابلت؟ في الـ Elements دور على الفريمات دي، وشد اللوجو ارميه على التيشيرت هتلاقيه أخد شكله وبقى كأنه مطبوع عليه!</p>
+
+                <div class="bg-gray-50 dark:bg-[#070e0c] p-5 rounded-2xl border-2 border-red-200 dark:border-red-900 border-l-4 border-l-red-500 mt-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-1">
+                    <h4 class="font-bold text-red-600 dark:text-red-500 mb-3"><i class="fa-solid fa-triangle-exclamation"></i> تحذيرات وتريكات صايعة (مهمة جداً):</h4>
+                    <ul class="text-sm list-disc list-inside space-y-3 text-gray-800 dark:text-gray-200">
+                        <li><strong>الهندسة العكسية للخطوط (سنة حرمانية!):</strong> الذكاء الاصطناعي بيعرف يقلد الخطوط. لو شفت خط عاجبك، تقدر تدي الصورة لـ نانو بنانا وتقوله قلدلي الخط ده. بس خلي بالك! في ناس تخصصها تصميم الخطوط (Typography) وتعبانين فيها. بلاش تاخد خط حد بالمللي، استخدمه كـ "مرجع" تبني عليه، أو انسب الفضل لصاحبه.</li>
+                        <li><strong>مثال الكولاج (أنا مصري):</strong> دكتور محمود شاف تصميم مكتوب فيه "أنا عربي"، راح رفع الصورة لـ (نانو بنانا 2) على فلو وقال له: عايز نفس الستايل بس مكتوب (أنا مصري كل ركن في مصر فيه ذكريات وحكايات) وبألوان علم مصر كولاج. النتيجة كانت مبهرة وفيها أهرامات وأبو الهول، ولما الخط مظبطش، استعان بـ ChatGPT عشان يديله "برومبت" يظبط بيه الخط والستايل.</li>
+                        <li><strong>أزمة التشكيل والآيات القرآنية (تحذير هام):</strong> إياك تستخدم الذكاء الاصطناعي لتوليد تصميمات فيها آيات قرآنية! لأنه أحياناً بيغلط في التشكيل أو أحكام التلاوة بدون ما تاخد بالك، وهتشارك محتوى مغلوط.<br>
+                        لو عايز تعمل تشكيل لكلام عادي، اطلب منه في البرومبت: (أنا محتاجك كخبير لغة عربية تراجع التشكيل قبل ما تقوم بالتصميم)، أو ارفعله الجملة متشكّلة جاهزة. ولو غلط في حرف، راجعه وقوله "أنت كاتب آخر حرفين غلط محتاج تركيز".</li>
+                    </ul>
+                </div>
+
+                <h3 class="text-xl font-bold text-brand-dark dark:text-white mt-10 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-video text-brand-green text-sm"></i> الباب السابع: مقدمة في عالم توليد الفيديوهات (لمحة سريعة قبل الغويط) 🎬🎥
+                </h3>
+                <p>دكتور محمود عمل تصويت (Poll) للشباب، واكتشف إن الأغلبية محتاجين يهضموا "كانفا" وتعديل الصور الأول، عشان كده المحاضرة دي ركزت على الصور، والمحاضرة الجاية هتكون مخصصة بالكامل للفيديوهات. بس عشان نكون جاهزين، دكتور محمود إدانا "لمحة سريعة" عن توليد الفيديوهات باستخدام موقع Flow.</p>
+                <p>لما بتدخل على النموذج السحري Nano Banana جوه موقع فلو، بتلاقي قدامك اختيارين: (صور Image) أو (فيديوهات Video).</p>
+                
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">🎞️ أنواع الفيديوهات اللي تقدر تعملها بالذكاء الاصطناعي:</h4>
+                <div class="bg-white dark:bg-[#0a1412] p-5 rounded-2xl border-2 border-gray-100 dark:border-gray-800 shadow-sm mt-4">
+                    <ul class="list-disc list-inside space-y-3 text-sm text-gray-700 dark:text-gray-200">
+                        <li><strong>Text to Video (من نص لفيديو):</strong> بتكتب وصف المشهد (مثلاً: محمود رايح يركب عربية وتوديه المطار)، والذكاء الاصطناعي بيحوله لفيديو متحرك من خياله.</li>
+                        <li><strong>Image to Video (من صورة لفيديو):</strong> معاك صورة ثابته وعايز تحركها. (مثلاً: معاك لوجو الشركة وعايز تعمله أنيميشن وحركة لذيذة).</li>
+                        <li><strong>Video to Video (من فيديو لفيديو):</strong> معاك فيديو أساسي (ماستر) وصورة، وعايز تدمجهم. (زي تريند كليوباترا، أو التريند اللي بيخلي الناس الكبيرة ترجع أطفال صغيرين.. بياخد حركتك في الفيديو الأساسي ويطبقها على صورة الطفل!).</li>
+                    </ul>
+                </div>
+
+                <h4 class="font-bold text-brand-teal dark:text-brand-green mt-6">⏱️ حدود الفيديوهات (Limitations) وسر الـ Storyboard</h4>
+                <p>أحد المتدربين سأل دكتور محمود: "هل لو دخلت نص هيعملي فيديو طويل؟" الإجابة هي: لأ! الفكرة إن الذكاء الاصطناعي بيعمل "مشهد" مدته أقصاها 8 ثواني فقط.</p>
+                <p>طب هل دي مشكلة؟ إطلاقاً! أنت في إعلانات السوشيال ميديا مش محتاج فيديو مدته 3 دقايق، أنت آخرك دقيقة أو دقيقة ونص. عشان كده بنستخدم تكنيك اسمه الستوري بورد (Storyboard)؛ يعني بنبني قصة ونقسمها لمشاهد قصيرة:</p>
+                <ul class="list-decimal list-inside space-y-1 mb-4 text-sm">
+                    <li>مشهد 1: حد ماسك موبايله وبيقلب.</li>
+                    <li>مشهد 2: شاف اللوجو بتاع العيادة.</li>
+                    <li>مشهد 3: حجز تذكرة وركب الطيارة.</li>
+                    <li>مشهد 4: وصل العيادة وابتسم.</li>
+                </ul>
+                <p>بتعمل كل مشهد لوحده (8 ثواني)، وبعدين تدمجهم في المونتاج فيطلعلك إعلان احترافي.</p>
+
+                <div class="bg-gray-50 dark:bg-[#070e0c] p-4 rounded-xl border-2 border-gray-200 dark:border-brand-teal/30 border-r-4 border-r-yellow-500 my-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-1">
+                    <p class="font-bold text-brand-dark dark:text-white mb-2"><i class="fa-solid fa-sack-dollar text-yellow-500"></i> تكلفة الفيديوهات (Credits) وهدية للملتزمين! 🎁</p>
+                    <p class="text-sm m-0 leading-relaxed text-gray-700 dark:text-gray-200">توليد الفيديوهات على موقع فلو بياخد من رصيدك (Credits) بشكل أساسي. نموذج <code>Veo 3 Lite</code> بياخد 10 كريديت، ونموذج <code>Veo 3 Fast</code> (وده اللي بنستخدمه كتير) بياخد 20 كريديت على الفيديو الواحد.</p>
+                    <p class="text-sm mt-2 text-gray-700 dark:text-gray-200 leading-relaxed">بما إن النسخة المدفوعة (Pro) بتديك 1000 كريديت بس في الشهر، دكتور محمود مجهز هدية جبارة للناس المنتظمة واللي بتعمل التاسكات! هيكافئ الملتزمين بحسابات (Ultra) ودي بتدي <strong>25,000 كريديت!</strong> رقم ضخم يخليك تعمل فيديوهات براحتك وتغلط وتجرب من غير ما تشيل هم الرصيد.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. تحدي الأسبوع (Weekly Challenge) -->
+        <section id="challenge-zone" class="scroll-mt-24 bg-white dark:bg-brand-darkcard border-2 border-brand-green/50 dark:border-brand-green/60 rounded-3xl p-6 md:p-8 shadow-md">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-3 bg-brand-green/10 dark:bg-brand-green/20 text-brand-green rounded-lg border border-brand-green/30">
+                    <i class="fa-solid fa-rocket text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold border-b-2 border-brand-teal pb-2 inline-block dark:text-white">🚀 الباب الثامن: مسك الختام وتاسكات المحاضرة (التطبيق العملي)</h2>
+            </div>
+            
+            <p class="mb-6 text-gray-700 dark:text-gray-200 font-semibold text-lg leading-relaxed">
+                "إحنا مش طالبين حاجة بروفيشنال معقدة، إحنا محتاجينك "تدوس" في الصور وتجرب إيدك في كانفا. محتاجينك تدمج مهاراتك الجديدة في إنشاء الصور بالذكاء الاصطناعي مع خبرتك الحالية في كانفا وتبهرنا بنتايجك 🤩"
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Task 1 -->
+                <div class="bg-gray-50 dark:bg-[#070e0c] border-2 border-gray-200 dark:border-brand-teal/30 border-r-4 border-r-brand-teal rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all flex flex-col">
+                    <h3 class="font-bold text-lg text-brand-teal dark:text-brand-green mb-3 flex items-center gap-2 border-b border-gray-200 dark:border-brand-teal/30 pb-2">
+                        <i class="fa-solid fa-object-group"></i> 1. دمج الـ AI مع كانفا
+                    </h3>
+                    <p class="text-sm text-gray-700 dark:text-gray-200 leading-relaxed">
+                        استخدم تصميم عملته بالذكاء الاصطناعي وعدل عليه بكانفا (سواء حذف خلفية للوجو مثلاً، أو تغيير كلام أو عناصر داخل الصورة، أو أي استخدام إنت محتاجه = حتة التجربة والتطبيق بتاعتك إنت).
+                    </p>
+                </div>
+
+                <!-- Task 2 -->
+                <div class="bg-gray-50 dark:bg-[#070e0c] border-2 border-gray-200 dark:border-brand-teal/30 border-r-4 border-r-brand-teal rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all flex flex-col">
+                    <h3 class="font-bold text-lg text-brand-teal dark:text-brand-green mb-3 flex items-center gap-2 border-b border-gray-200 dark:border-brand-teal/30 pb-2">
+                        <i class="fa-solid fa-users-viewfinder"></i> 2. الإنشاء بالجملة (Bulk Create)
+                    </h3>
+                    <p class="text-sm text-gray-700 dark:text-gray-200 leading-relaxed">
+                        استخدم أداة الـ Bulk Create عشان تعمل شهادات تقدير لمجموعة طلبة أو يمكن أصدقاء ليك وورينا النتيجة المبهجة :)
+                    </p>
+                </div>
+
+                <!-- Task 3 -->
+                <div class="bg-gray-50 dark:bg-[#070e0c] border-2 border-gray-200 dark:border-brand-teal/30 border-r-4 border-r-brand-teal rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all flex flex-col">
+                    <h3 class="font-bold text-lg text-brand-teal dark:text-brand-green mb-3 flex items-center gap-2 border-b border-gray-200 dark:border-brand-teal/30 pb-2">
+                        <i class="fa-solid fa-eraser"></i> 3. الممحاة السحرية (Magic Eraser)
+                    </h3>
+                    <p class="text-sm text-gray-700 dark:text-gray-200 leading-relaxed">
+                        هات إنفوجرافيك أو بريزنتيشن عليها لوجو (زي NotebookLM)، واستخدم الـ Magic Eraser عشان تمسح اللوجو بشياكة من غير ما تسيب أثر.
+                    </p>
+                </div>
+
+                <!-- Task 4 -->
+                <div class="bg-gray-50 dark:bg-[#070e0c] border-2 border-gray-200 dark:border-brand-teal/30 border-r-4 border-r-brand-teal rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all flex flex-col">
+                    <h3 class="font-bold text-lg text-brand-teal dark:text-brand-green mb-3 flex items-center gap-2 border-b border-gray-200 dark:border-brand-teal/30 pb-2">
+                        <i class="fa-solid fa-arrow-up-right-dots"></i> 4. تعلية الجودة (Upscale)
+                    </h3>
+                    <p class="text-sm text-gray-700 dark:text-gray-200 leading-relaxed">
+                        هات صورة جودتها ضعيفة، وجرب تعملها Upscale جوه كانفا عشان تعلي الجودة بتاعتها وتشوف الفرق.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 dark:bg-[#070e0c] p-4 rounded-xl border-2 border-red-200 dark:border-red-900 border-l-4 border-l-red-500 mt-6 shadow-sm">
+                <p class="font-bold text-red-600 dark:text-red-500 mb-1"><i class="fa-solid fa-triangle-exclamation"></i> نصيحة غالية من دكتور محمود:</p>
+                <p class="text-sm m-0 text-gray-700 dark:text-gray-200 leading-relaxed">"لو عملت صورة بـ Gemini ولقيت فيها علامة النجمة (اللوجو بتاعهم)، إياك تشاركها على السوشيال ميديا وهي عليها اللوجو! لأنها بتبان جداً إنها معمولة بـ AI. خدها على كانفا وامسح اللوجو بالـ Magic Eraser الأول."</p>
+            </div>
+        </section>
+
+        <!-- 3. صندوق الأدوات والمساعدين (Tools Zone) -->
+        <section id="tools-zone" class="scroll-mt-24 bg-white dark:bg-brand-darkcard border-2 border-gray-200 dark:border-brand-teal/60 rounded-3xl p-6 md:p-8 shadow-md relative overflow-hidden">
+            <div class="relative z-10">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="p-3 bg-brand-teal/10 dark:bg-brand-teal/20 text-brand-teal dark:text-brand-green rounded-lg border border-brand-teal/30">
+                        <i class="fa-solid fa-toolbox text-xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold border-b-2 border-brand-teal pb-2 inline-block dark:text-white">ترسانة الأدوات والإلهام</h2>
+                </div>
+
+                <!-- الأدوات والمنصات الأساسية -->
+                <div class="bg-gray-50 dark:bg-[#070e0c] rounded-2xl p-6 border-2 border-gray-200 dark:border-brand-teal/40 shadow-sm mb-8">
+                    <h3 class="font-bold text-lg text-brand-dark dark:text-white mb-4 border-b border-brand-teal/30 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-laptop-code text-brand-teal"></i> قائمة الأدوات المذكورة في الدليل
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <a href="https://labs.google/fx/tools/flow" target="_blank" class="bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-brand-teal/30 hover:border-brand-teal dark:hover:border-brand-green hover:shadow-md rounded-xl p-3 text-center transition flex flex-col items-center gap-2 group justify-center">
+                            <i class="fa-solid fa-wand-magic-sparkles text-2xl text-yellow-500 group-hover:scale-110 transition-transform"></i>
+                            <span class="font-semibold text-xs text-brand-dark dark:text-gray-200">Flow (Nano Banana)</span>
+                        </a>
+                        
+                        <a href="https://www.canva.com/" target="_blank" class="bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-brand-teal/30 hover:border-brand-teal dark:hover:border-brand-green hover:shadow-md rounded-xl p-3 text-center transition flex flex-col items-center gap-2 group justify-center">
+                            <i class="fa-solid fa-pen-to-square text-2xl text-[#00c4cc] group-hover:scale-110 transition-transform"></i>
+                            <span class="font-semibold text-xs text-brand-dark dark:text-gray-200">Canva</span>
+                        </a>
+
+                        <a href="https://notebooklm.google.com/" target="_blank" class="bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-brand-teal/30 hover:border-brand-teal dark:hover:border-brand-green hover:shadow-md rounded-xl p-3 text-center transition flex flex-col items-center gap-2 group justify-center">
+                            <i class="fa-solid fa-book-open-reader text-2xl text-purple-500 group-hover:scale-110 transition-transform"></i>
+                            <span class="font-semibold text-xs text-brand-dark dark:text-gray-200">NotebookLM</span>
+                        </a>
+
+                        <a href="https://ideogram.ai/" target="_blank" class="bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-brand-teal/30 hover:border-brand-teal dark:hover:border-brand-green hover:shadow-md rounded-xl p-3 text-center transition flex flex-col items-center gap-2 group justify-center">
+                            <i class="fa-solid fa-image text-2xl text-blue-500 group-hover:scale-110 transition-transform"></i>
+                            <span class="font-semibold text-xs text-brand-dark dark:text-gray-200">Ideogram</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- مواقع التغذية البصرية -->
+                <div class="bg-gray-50 dark:bg-[#070e0c] rounded-2xl p-6 border-2 border-gray-200 dark:border-brand-teal/40 shadow-sm mb-8">
+                    <h3 class="font-bold text-lg text-brand-dark dark:text-white mb-4 border-b border-brand-teal/30 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-eye text-brand-teal"></i> التغذية البصرية والإلهام
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <a href="https://www.meigen.ai/" target="_blank" class="bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-brand-teal/30 hover:border-brand-teal dark:hover:border-brand-green hover:shadow-md rounded-xl p-4 text-center transition flex flex-col items-center gap-2 group h-full justify-center">
+                            <i class="fa-solid fa-camera-retro text-3xl text-brand-teal group-hover:scale-110 transition-transform"></i>
+                            <span class="font-semibold text-sm text-brand-dark dark:text-gray-200">Meigen AI</span>
+                            <span class="text-[10px] text-gray-500 mt-1">كنز صور وتصميمات بالـ Prompt بتاعها</span>
+                        </a>
+
+                        <a href="https://www.pinterest.com/" target="_blank" class="bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-brand-teal/30 hover:border-red-600 dark:hover:border-red-500 hover:shadow-md rounded-xl p-4 text-center transition flex flex-col items-center gap-2 group h-full justify-center">
+                            <i class="fa-brands fa-pinterest text-3xl text-red-600 group-hover:scale-110 transition-transform"></i>
+                            <span class="font-semibold text-sm text-brand-dark dark:text-gray-200">Pinterest</span>
+                            <span class="text-[10px] text-gray-500 mt-1">المنصة الأساسية للإلهام والصور</span>
+                        </a>
+
+                        <a href="https://www.behance.net/" target="_blank" class="bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-brand-teal/30 hover:border-blue-600 dark:hover:border-blue-500 hover:shadow-md rounded-xl p-4 text-center transition flex flex-col items-center gap-2 group h-full justify-center">
+                            <i class="fa-brands fa-behance text-3xl text-blue-600 group-hover:scale-110 transition-transform"></i>
+                            <span class="font-semibold text-sm text-brand-dark dark:text-gray-200">Behance</span>
+                            <span class="text-[10px] text-gray-500 mt-1">تغذية بصرية من مشاريع المصممين</span>
+                        </a>
+                    </div>
+                </div>
+                    
+                <!-- كتيبة المساعدين -->
+                <div class="bg-gradient-to-l from-gray-50 to-white dark:from-[#070e0c] dark:to-[#0a1412] rounded-2xl p-6 border-2 border-gray-200 dark:border-brand-teal/40 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-1.5 h-full bg-gradient-to-b from-brand-teal to-brand-green"></div>
+                        <h3 class="font-bold text-xl text-brand-dark dark:text-white mb-3 border-b border-brand-teal/30 pb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-users-gear text-brand-teal dark:text-brand-green"></i> المساعد الشخصي للتغذية الفكرية
+                        </h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mb-6 font-semibold">لكي لا تبدأ من الصفر في هندسة الأوامر (Prompt Engineering)، استخدم هذا المساعد بضغطة زر:</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-2xl mx-auto">
+                            <!-- Image Mood -->
+                            <div class="bg-white dark:bg-brand-darkcard border-2 border-gray-200 dark:border-brand-teal/30 rounded-xl p-5 transition flex flex-col h-full hover:shadow-md hover:-translate-y-1 hover:border-brand-teal dark:hover:border-brand-green">
+                                <h4 class="font-bold text-brand-teal dark:text-brand-green mb-1 text-sm flex items-center gap-2"><i class="fa-solid fa-image"></i> Image Mood</h4>
+                                <p class="text-[11px] text-gray-500 mb-3">(شريك بصري ذكي)</p>
+                                <p class="text-xs text-gray-700 dark:text-gray-200 mb-5 flex-1 leading-relaxed">يقترح عليك برومبتات احترافية للتصميمات والصور وأماكن تنفيذها بسهولة.</p>
+                                <div class="grid grid-cols-2 gap-2 mt-auto">
+                                    <a href="https://chatgpt.com/g/g-68fea03a56dc8191a1a9d28a4fad9fca-image-mood" target="_blank" class="bg-[#10a37f] text-white font-bold py-2.5 rounded-lg hover:bg-[#0e906f] transition shadow-sm text-xs text-center flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-robot"></i> ChatGPT
+                                    </a>
+                                    <a href="https://gemini.google.com/gem/d17049195aae" target="_blank" class="bg-[#4285f4] text-white font-bold py-2.5 rounded-lg hover:bg-[#3367d6] transition shadow-sm text-xs text-center flex items-center justify-center gap-2">
+                                        <i class="fa-brands fa-google"></i> Gemini
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 5. الروابط والمجتمع (Community) -->
+    <footer class="bg-white dark:bg-[#050a09] border-t-2 border-gray-200 dark:border-brand-teal/50 mt-12 py-12 shadow-inner">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+            <!-- 1. أدوات الدبلومة -->
+            <div class="flex flex-col h-full">
+                <h4 class="font-bold text-brand-dark dark:text-brand-green mb-4 text-lg border-r-4 border-brand-teal pr-2 text-right shrink-0">أدوات الدبلومة 🔗</h4>
+                <div class="bg-gray-50 dark:bg-brand-darkcard rounded-xl p-5 border border-gray-300 dark:border-brand-teal/50 flex-1 text-right flex flex-col justify-start">
+                    <ul class="space-y-4">
+                        <li>
+                            <a href="https://notebooklm.google.com/notebook/7b7f75b1-77f6-4363-ada6-84c730d6bfc7" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-solid fa-book-open-reader text-lg w-5 text-center text-brand-teal dark:text-brand-green shrink-0"></i> 
+                                <span class="flex-1 text-right">نوت بوك الدبلومة</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://mahmoudtaru.github.io/Smarter-With-Ai-Round-4/" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-solid fa-laptop-code text-lg w-5 text-center text-brand-teal dark:text-brand-green shrink-0"></i> 
+                                <span class="flex-1 text-right">تطبيق الدبلومة الأساسي</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://mahmoudtaru.github.io/Smarter-With-Ai-course/" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-solid fa-globe text-lg w-5 text-center text-brand-teal dark:text-brand-green shrink-0"></i> 
+                                <span class="flex-1 text-right">موقع الدبلومة الشامل</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2. محاضرات مجانية -->
+            <div class="flex flex-col h-full">
+                <h4 class="font-bold text-brand-dark dark:text-brand-green mb-4 text-lg border-r-4 border-yellow-500 pr-2 text-right shrink-0">محاضرات مجانية 🎁</h4>
+                <div class="bg-gray-50 dark:bg-brand-darkcard rounded-xl p-5 border border-gray-300 dark:border-brand-teal/50 flex-1 text-right flex flex-col justify-start">
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mb-4 font-semibold leading-relaxed">عشان لو حد مش في الدبلومة وعاوز يتعلم أكتر ويبقى Smarter 💚</p>
+                    <ul class="space-y-4">
+                        <li>
+                            <a href="https://youtube.com/@smarterwithai18?si=aMFzVqyd1bK0QRSV" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-brands fa-youtube text-lg w-5 text-center text-red-500 shrink-0"></i> 
+                                <span class="flex-1 text-right">قناة اليوتيوب الرسمية</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://youtu.be/3iJejzdIYzs?si=xNxAewO9rlrAMWYK" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-solid fa-chart-pie text-lg w-5 text-center text-brand-teal dark:text-brand-green shrink-0"></i> 
+                                <span class="flex-1 text-right">دليلك لعمل إنفوجرافيك وبريزنتيشن</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3. المجتمع والدعم -->
+            <div class="flex flex-col h-full">
+                <h4 class="font-bold text-brand-dark dark:text-brand-green mb-4 text-lg border-r-4 border-brand-teal pr-2 text-right shrink-0">المجتمع والدعم 🤝</h4>
+                <div class="bg-gray-50 dark:bg-brand-darkcard rounded-xl p-5 border border-gray-300 dark:border-brand-teal/50 flex-1 text-right flex flex-col justify-start">
+                    <ul class="space-y-4">
+                        <li>
+                            <a href="https://www.facebook.com/groups/1106148034264004" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-brands fa-facebook text-lg w-5 text-center text-blue-600 shrink-0"></i> 
+                                <span class="flex-1 text-right">جروب الفيسبوك العام</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://t.me/Smarter_With_Ai" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-brands fa-telegram text-lg w-5 text-center text-blue-500 shrink-0"></i> 
+                                <span class="flex-1 text-right">قناة التليجرام العامة</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://t.me/c/3331953900/4" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-solid fa-list-check text-lg w-5 text-center text-brand-green shrink-0"></i> 
+                                <span class="flex-1 text-right">قناة التاسكات (للدفعة)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://chat.whatsapp.com/C68FsQh5eYM7দ্দaKAXCk9vQ" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-brands fa-whatsapp text-lg w-5 text-center text-green-500 shrink-0"></i> 
+                                <span class="flex-1 text-right">جروب الواتساب (للدفعة)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://t.me/c/3331953900/1" target="_blank" class="flex items-center justify-start gap-2 text-sm text-brand-teal hover:text-brand-green dark:text-gray-300 dark:hover:text-brand-green transition font-semibold w-full">
+                                <i class="fa-solid fa-comments text-lg w-5 text-center text-blue-400 shrink-0"></i> 
+                                <span class="flex-1 text-right">جروب المناقشات (للدفعة)</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 4. العلامة التجارية -->
+            <div class="flex flex-col items-center justify-center text-center h-full">
+                <img src="https://i.postimg.cc/j512mZ0r/lwjw-image-hosting.jpg" alt="Smarter With AI Logo" class="w-20 h-20 rounded-2xl object-contain shadow-md mb-4 bg-white border-2 border-brand-teal/30 dark:border-brand-teal">
+                <div class="font-extrabold text-2xl text-brand-dark dark:text-white">Smarter With <span class="text-brand-green">AI</span></div>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">نصنع الفارق بالذكاء الاصطناعي</p>
+            </div>
+        </div>
+        
+        <div class="text-center text-sm text-gray-400 dark:text-gray-500 mt-12 border-t border-gray-200 dark:border-brand-teal/30 pt-6 pb-24 md:pb-6">
+            جميع الحقوق محفوظة &copy; 2026 لـ Smarter With AI
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // --- 1. Dark/Light Mode Toggle ---
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        });
+    </script>
+</body>
+</html>
